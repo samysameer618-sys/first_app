@@ -1,67 +1,83 @@
-# E-Assist — Emergency & Community Assistance App
+# E-Assist — Emergency & Community Assistance
 
-**E-Assist** is a Flutter graduation-project application developed to bring emergency assistance and community support workflows into one mobile experience.
+E-Assist is a Flutter-based graduation project designed to bring emergency-request and community-support workflows into one mobile application.
 
-The project combines requester and donor experiences, location-aware emergency requests, blood-donation support, and a medical-domain AI assistant concept.
+The app brings together requester and donor experiences, location-aware request discovery, blood-donation support, and a medical-domain AI assistant prototype.
 
-## Main Features in the Flutter App
+> **Project status:** Academic prototype. E-Assist is not a production emergency-response service or a medical device. It must not be used as a substitute for local emergency services or qualified healthcare professionals.
 
-- **Authentication and profiles:** Firebase Authentication with user profile data stored in Cloud Firestore.
-- **Requester experience:** emergency request screens, request history, and access to the AI assistant.
-- **Donor experience:** donor dashboard, emergency request feed, map, notifications, and profile screens.
-- **Location and maps:** GPS location access, address search, and map markers loaded from Firestore emergency records.
-- **Blood donation:** request and donor information such as blood type is represented in the app's data model and screens.
-- **Localization:** English, Arabic, French, and German interface locales.
-- **Theme support:** light and dark themes.
-- **AI assistant:** Gemini integration is present in the code, with a local keyword-based fallback.
+## Project Highlights
+
+- **User authentication:** Firebase Authentication with profile data stored in Cloud Firestore.
+- **Emergency requests:** Requester and donor-oriented screens for creating and discovering assistance requests.
+- **Location features:** GPS access, address lookup, and map-based request discovery.
+- **Community support:** Blood-donation and charity-support concepts represented in the application.
+- **AI assistant prototype:** Gemini integration with a local keyword-based fallback.
+- **Localization:** English, Arabic, French, and German.
+- **Appearance:** Light and dark themes.
+
+Some role-specific areas (including hospital, dispatcher, and admin screens) are currently UI/prototype flows; not every displayed action represents a completed backend workflow.
 
 ## Technology Stack
 
-- Flutter and Dart
-- Firebase Core, Authentication, Cloud Firestore, and Storage
-- Google Generative AI package
-- flutter_map, latlong2, Geolocator, and Geocoding
-- Provider and shared preferences
-- Flutter localization
+| Area | Technologies |
+|---|---|
+| Mobile app | Flutter, Dart |
+| Backend services | Firebase Core, Firebase Authentication, Cloud Firestore, Firebase Storage |
+| AI integration | Google Generative AI |
+| Maps & location | flutter_map, Google Maps Flutter, Geolocator, Geocoding, latlong2 |
+| State & preferences | Provider, shared_preferences |
+| Localization | Flutter localization, intl |
 
-## Repository Structure
+## Repository Guide
 
-- lib/main.dart — application entry point and app configuration
-- lib/screens/ — authentication, requester, donor, hospital, dispatcher, and admin screens
-- lib/services/ — authentication, AI, and notification service code
-- lib/models/ — application data models
-- lib/l10n/ — localization resources
-- E_Assist_Screen_Documentation.md — screen-by-screen project documentation
-- Graduation-Project-Proposal-2025-2.pdf — graduation project proposal
+- `lib/main.dart` — app entry point and Firebase initialization
+- `lib/screens/` — authentication, requester, donor, hospital, dispatcher, and admin screens
+- `lib/services/` — authentication, AI, and notification service code
+- `lib/models/` — application data models
+- `lib/l10n/` — localization resources
+- `assets/images/` — application assets
+- [Screen documentation](E_Assist_Screen_Documentation.md) — screen-by-screen overview
+- [Graduation project proposal](Graduation-Project-Proposal-2025-2.pdf)
 
-## Important Implementation Notes
+## Configuration & Safety Notes
 
-This repository is an academic project/prototype and should not be represented as a production emergency-response or medical system.
+- The Gemini key in `lib/services/ai_service.dart` is a placeholder. The app uses its local keyword-based fallback unless a valid key is configured. Do not commit private API keys.
+- The notification service source imports `firebase_messaging`, `flutter_local_notifications`, and `permission_handler`, but these packages are not declared in the current root `pubspec.yaml`. The notification service is therefore not documented here as a verified working feature.
+- The current app entry point initializes Firebase, theme preferences, and the app UI. Review Firebase project settings and Firestore/Storage security rules before connecting real user data.
+- Do not use the AI assistant for diagnosis, treatment decisions, or emergency instructions. In an emergency, contact the appropriate local emergency service.
 
-- The Gemini API key in lib/services/ai_service.dart is currently a placeholder. The AI service therefore uses its local keyword-based fallback unless a key is configured. Do not commit a real API key to source control.
-- The hospital, dispatcher, and admin screens currently contain presentation-level use-case tiles; their tap actions are placeholders rather than complete operational workflows.
-- The notification service imports packages that are not currently declared in the root pubspec.yaml. Add and configure the required packages before expecting that service to compile.
-- The AI assistant is not a medical professional and must not be relied on for diagnosis, treatment, or emergency decisions. Contact local emergency services and qualified healthcare professionals in real emergencies.
-- Firebase client configuration is present in the repository. Configure Firebase project restrictions and Firestore/Storage security rules before using any real user or health-related data.
+## Getting Started
 
-## Setup
+1. Install the Flutter SDK compatible with the Dart SDK constraint in `pubspec.yaml`.
+2. Configure Firebase for your own project and supported platform.
+3. From the repository root, install dependencies:
 
-1. Install the Flutter SDK compatible with the Dart constraint in pubspec.yaml.
-2. Configure your own Firebase project and platform configuration.
-3. Review the dependencies and implementation notes above.
-4. Run:
+   ```bash
+   flutter pub get
+   ```
 
-```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run
-```
+4. Run static analysis and the existing widget test:
 
-The commands above are suggested validation steps; they have not been run as part of this repository review.
+   ```bash
+   flutter analyze
+   flutter test
+   ```
+
+5. Launch the application on a configured device:
+
+   ```bash
+   flutter run
+   ```
+
+These are setup and validation commands; they have not been executed as part of this documentation update.
+
+## Screenshots
+
+The repository currently contains the application logo but no verified screenshots captured from a running build. Screenshots should be added after launching the app on a real device or emulator so the portfolio shows the actual interface rather than mockups.
 
 ## Author
 
 **Samy Sameer**  
-Future University in Egypt — Computers and Information Systems  
-Graduation Project
+B.Sc. in Computers and Information Systems — Future University in Egypt  
+Graduation project
